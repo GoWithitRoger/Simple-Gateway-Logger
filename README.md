@@ -1,15 +1,16 @@
-<p align="left"><img src="./icon.svg" alt="Simple Gateway Logger" width="120"></p>
+# <img src="icon.svg" alt="" width="32" align="absmiddle"> Simple Gateway Logger
 
-# Simple Gateway Logger
+A Mac script that helps you work out whether a bad connection is your internet provider's fault or something inside your home. It's built for AT&T fiber.
 
-A macOS diagnostic script for AT&T fiber gateways. It compares checks from the gateway with
-checks from the Mac and writes each cycle to CSV. This helps narrow an intermittent problem to the
-ISP, router, Wi-Fi, or client.
+Every few minutes it runs network checks from two places, the AT&T gateway and your Mac, and saves both sets of results to a spreadsheet file (CSV). Over a few days, the log shows where the problem tends to be:
 
-If the gateway path is healthy but the local path is not, look closer to the LAN or client device. If both degrade together, you have better evidence for an ISP-facing problem.
+| Gateway results | Mac results | Where to look |
+|---|---|---|
+| Good | Bad | Inside your home: Wi-Fi, cabling, or the Mac itself |
+| Bad | Bad | AT&T's line or the gateway |
+| Good | Good | The connection was fine at that moment |
 
-This is a hobby project built for one network setup. Other gateway models or network
-environments may need changes.
+This is evidence, not proof, but a dated log is more useful on a support call than "it's been slow lately."
 
 ## Requirements
 
@@ -18,8 +19,7 @@ environments may need changes.
 - Google Chrome for Selenium gateway checks. Selenium Manager handles ChromeDriver resolution.
 - Ookla's official `speedtest` CLI for local speed and under-load latency.
 
-It covers this specific workflow. It is not a router-agnostic framework, dashboard, daemon, or
-replacement for ISP tooling.
+It was built around one AT&T gateway setup, so other gateway models may need changes.
 
 ## Quickstart
 
@@ -124,6 +124,10 @@ uv run pytest -q
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change.
+
+## About
+
+I built this for my own AT&T fiber connection. I decided what it should measure and directed AI coding agents to write the code and tests.
 
 ## License
 
